@@ -19,11 +19,6 @@ spec:
         - name: ms-hola-jchuquilla
           image: IMAGE_TAG #Provisto por el workflow de GitHub Actions
           env:
-            - name: APP_ENV
-              valueFrom:
-                configMapKeyRef:
-                  name: ms-hola-jchuquilla-config
-                  key: APP_ENV
             - name: CHAO_SERVICE_URL
               valueFrom:
                 configMapKeyRef:

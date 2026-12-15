@@ -4,5 +4,4 @@ metadata:
   name: ms-hola-jchuquilla-config
   namespace: jchuquilla-dev
 data:
-  APP_ENV: "Desarrollo"
   CHAO_SERVICE_URL: "http://ms-chao-jchuquilla.jchuquilla-dev.svc.cluster.local:8080/chao"
