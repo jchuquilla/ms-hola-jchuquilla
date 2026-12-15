@@ -63,12 +63,6 @@ jobs:
             oc apply --namespace="${OPENSHIFT_NAMESPACE}" -f "${manifest}"
           done
 
-      - name: Deploy run-specific Docker Hub image
-        run: |
-          oc set image deployment/ms-hola-jchuquilla \
-            ms-hola-jchuquilla="${IMAGE}" \
-            --namespace="${OPENSHIFT_NAMESPACE}"
-
       - name: Wait for rollout
         run: |
           oc rollout status deployment/ms-hola-jchuquilla \
