@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ms-hola-jchuquilla
+  namespace: jchuquilla-dev
+  labels:
+    app.kubernetes.io/part-of: proyecto-final
+spec:
+  selector:
+    matchLabels:
+      app: ms-hola-jchuquilla
+  template:
+    metadata:
+      labels:
+        app: ms-hola-jchuquilla
+        app.kubernetes.io/part-of: proyecto-final
+    spec:
+      containers:
+        - name: ms-hola-jchuquilla
+          image: IMAGE_TAG #Provisto por el workflow de GitHub Actions
+          env:
+            - name: APP_ENV
+              valueFrom:
+                configMapKeyRef:
+                  name: ms-hola-jchuquilla-config
+                  key: APP_ENV
+            - name: CHAO_SERVICE_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: ms-hola-jchuquilla-config
+                  key: CHAO_SERVICE_URL
+          ports:
+            - containerPort: 8090
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "200m"
+              memory: "128Mi"
+          livenessProbe:
+            httpGet:
+              path: /live
+              port: 8090
+              scheme: HTTP
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 2
+            failureThreshold: 3

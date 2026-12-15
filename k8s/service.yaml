@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: ms-hola-jchuquilla
+  namespace: jchuquilla-dev
+spec:
+  type: ClusterIP
+  selector:
+    app: ms-hola-jchuquilla
+  ports:
+    - protocol: TCP
+      port: 8090 #puerto al que escucha el servicio
+      targetPort: 8090 #puerto del contenedor al que se redirige el tráfico

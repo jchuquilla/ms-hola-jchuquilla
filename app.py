@@ -7,7 +7,7 @@ from urllib.request import urlopen
 
 CHAO_SERVICE_URL = os.getenv(
     "CHAO_SERVICE_URL",
-    "http://ms-chao-jchuquilla:8000/chao",
+    "http://localhost:8000/chao",
 )
 
 def get_chao_response():
